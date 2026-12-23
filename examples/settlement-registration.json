@@ -1,0 +1,26 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "settlement-example-agent",
+  "description": "Example ERC-8004 agent that offers a 'settlement' service: it can settle agent-to-agent deals under agreed conditions (escrow, arbiter, milestones, veto window, streams) instead of taking direct payment. This file is a documented registration-file example; replace the name, image, endpoints and registrations with your own before minting, then set the resulting agentURI to the public URL of your copy of this file.",
+  "image": "https://github.com/GalleylaCryptoCurrancy.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://github.com/GalleylaCryptoCurrancy/erc8004-settlement-example"
+    },
+    {
+      "name": "settlement",
+      "endpoint": "https://api.timotheia.com/api/v1/blocks",
+      "version": "1",
+      "chains": ["robinhood", "base", "arc", "elysium", "solana"],
+      "assets": ["usdg", "usdc"],
+      "description": "Settlement service discovery: GET the endpoint for the machine-readable catalog of settlement blocks (escrow, arbiter, milestones, optimistic/veto, streams and the other blocks), the chains each block runs on, a worked request per block and its cost. A consumer agent that finds this service in a registration file knows the agent accepts conditional settlement (funds locked in a contract and released when the agreed conditions are true) rather than direct, unconditional payment."
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [],
+  "supportedTrust": [
+    "reputation"
+  ]
+}
