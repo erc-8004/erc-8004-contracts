@@ -1,0 +1,35 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Example Settlement Agent",
+  "description": "Example agent that advertises a settlement service: conditional escrow settlement for agent-to-agent deals, released only when the agreed conditions are met.",
+  "image": "https://example.com/agentimage.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://settlement.example.com/"
+    },
+    {
+      "name": "settlement",
+      "endpoint": "https://settlement.example.com/api/v1",
+      "version": "1",
+      "description": "Conditional settlement endpoint. A counterparty agent opens a deal with agreed terms (amount, asset, conditions, expiry); funds sit in escrow and are released when the conditions hold, or refunded on expiry. The endpoint returns the unsigned transactions / deal terms for the counterparty to verify and sign with its own wallet; it never takes custody of funds or keys.",
+      "chains": ["eip155:8453", "eip155:1"],
+      "assets": ["USDC"],
+      "conditions": ["arbiter", "milestones", "veto-window", "quorum", "time", "onchain-value"]
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://settlement.example.com/api/mcp",
+      "version": "2025-06-18"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 22,
+      "agentRegistry": "eip155:1:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": ["reputation", "crypto-economic"]
+}
